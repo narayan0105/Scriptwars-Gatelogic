@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateCraft — Logic Workbench</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">G</span><div><strong>GateCraft</strong><small>LOGIC WORKBENCH</small></div></div><div class="status"><i></i> Local workspace</div></header>
+<main>
+<aside>
+<div class="eyebrow">COMPONENTS</div><h2>Gate library</h2><p class="muted">Select a component, then click the board to place it.</p>
+<div id="palette"></div>
+<div class="divider"></div>
+<div class="eyebrow">EXAMPLES</div><h2>Presets</h2>
+<button id="half">◈ &nbsp; Half Adder</button><button id="latch">◈ &nbsp; SR-Latch</button>
+<div class="divider"></div>
+<div class="eyebrow">WORKSPACE</div>
+<button id="export">↓ &nbsp; Export JSON</button><button id="import">↑ &nbsp; Import JSON</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<button id="delete" class="danger" disabled>Delete selected gate</button><button id="clear" class="danger">Clear board</button>
+</aside>
+<section class="workspace">
+<div class="title"><div><div class="eyebrow">DIGITAL CIRCUITS / EDITOR</div><h1>Logic workspace</h1></div><span id="saved">Saved locally</span></div>
+<div class="controls">
+<div class="transport"><button id="play" class="primary">▶ Play</button><button id="pause">Ⅱ Pause</button><button id="step">▹ Step</button></div>
+<label>Tick speed <select id="speed"><option value="1000">1 Hz</option><option value="500">2 Hz</option><option value="250" selected>4 Hz</option><option value="100">10 Hz</option><option value="50">20 Hz</option></select></label>
+</div>
+<div class="boardwrap"><svg id="board" viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive digital circuit board" tabindex="0"></svg></div>
+<div class="footer"><span><i class="high"></i> HIGH (1)</span><span><i class="low"></i> LOW (0)</span><span id="stats"></span></div>
+<div class="help"><strong>Workbench guide</strong><p>Drag gates to move them. Click an output pin, then an input pin to wire. Click a toggle to switch its value. Click a wire to delete it. Select a gate and press Delete or use the delete button to remove it. Esc cancels placement or wiring.</p></div>
+<div id="notice" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>
